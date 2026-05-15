@@ -1,0 +1,39 @@
+let studentDetails = [];
+app.use(express.json());
+app.post("/add-Student", (req, res) => {
+    const newstudent = {
+        stdName: req.body.name,
+        stdRollNo: req.body.rollNo,
+        stdBranch: req.body.branch,
+        stdSkills: req.body.skills,
+
+
+    };
+    studentDetails.push(newstudent);
+    res.status(200).json({ message: "student added successfully", newstudent })
+});
+app.get("/get-students", (req, res) => {
+    res.status(200).json({ students: studentDetails })
+})
+
+
+
+
+
+
+
+
+
+app.get("/get-users",(req,res)=>{
+    res.status(200).json({
+        name: "jana",
+        role: "developer",
+        email: "jana@32gmail.com",
+        phone:"320499588",
+    });
+});
+
+app.listen(PORT, () => {
+    console.log("Server is running on port", PORT);
+
+})
